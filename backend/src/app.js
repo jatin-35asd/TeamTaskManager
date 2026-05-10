@@ -11,12 +11,13 @@ const userRoutes = require("./routes/userRoutes");
 
 const app = express();
 
-app.use(
-  cors({
-    origin: process.env.CLIENT_URL,
-    credentials: true,
-  })
-);
+app.use(cors({
+  origin: [
+    "http://localhost:5173",
+    "https://vibrant-celebration-production-036c.up.railway.app"
+  ],
+  credentials: true,
+}));
 app.use(express.json());
 app.use(morgan("dev"));
 
